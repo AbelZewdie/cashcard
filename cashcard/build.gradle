@@ -40,7 +40,7 @@ test {
 		showCauses true
 		showStackTraces true
 
-		// Change from false to true
+		// Set to `true` for more detailed logging.
 		showStandardStreams = true
 	}
 }

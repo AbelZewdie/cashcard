@@ -76,14 +76,6 @@ class CashCardApplicationTests {
 	}
 
 	@Test
-	void shouldReturnAllCashCardWhenListIsRequested() {
-		ResponseEntity<String> response = restTemplate
-				.withBasicAuth("sarah1", "abc123")
-				.getForEntity("/cashcards", String.class);
-		assertThat(response.getStatusCode()).isEqualTo(HttpStatus.OK);
-	}
-
-	@Test
 	void shouldReturnAllCashCardsWhenListIsRequested() {
 		ResponseEntity<String> response = restTemplate
 				.withBasicAuth("sarah1", "abc123")

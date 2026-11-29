@@ -9,6 +9,7 @@ import org.springframework.web.bind.annotation.*;
 import org.springframework.web.util.UriComponentsBuilder;
 
 import java.net.URI;
+import java.security.Principal;
 import java.util.List;
 import java.util.Optional;
 
@@ -24,8 +25,8 @@ class CashCardController {
 
     // implement a findById() method to handle incoming HTTP requests.
     @GetMapping("/{requestedId}")  // @GetMapping marks a method as a handler method. GET requests that match cashcards/{requestedID} will be handled by this method.
-    private ResponseEntity<CashCard> findById(@PathVariable Long requestedId) {  // if we don't use PathVariable we are not defining the url for that specific id.
-        Optional<CashCard> cashCardOptional = cashCardRepository.findById(requestedId); // We're calling CrudRepository.findById, which returns an Optional. This smart object might or might not contain the CashCard for which we're searching.
+    private ResponseEntity<CashCard> findById(@PathVariable Long requestedId, Principal principal) {  // if we don't use PathVariable we are not defining the url for that specific id.
+        Optional<CashCard> cashCardOptional = Optional.ofNullable(cashCardRepository.findByIdAndOwner(requestedId, principal.getName())); // We're calling CrudRepository.findById, which returns an Optional. This smart object might or might not contain the CashCard for which we're searching.
         if (cashCardOptional.isPresent()) { // isPresent() will return the true.
             return ResponseEntity.ok(cashCardOptional.get()); // get() will return the value.
         } else {
@@ -34,8 +35,8 @@ class CashCardController {
     }
 
     @GetMapping
-    private ResponseEntity<List<CashCard>> findAll(Pageable pageable) {
-        Page<CashCard> page = cashCardRepository.findAll(
+    private ResponseEntity<List<CashCard>> findAll(Pageable pageable, Principal principal) {
+        Page<CashCard> page = cashCardRepository.findByOwner(principal.getName(),
                 PageRequest.of(
                         pageable.getPageNumber(),
                         pageable.getPageSize(),
